@@ -3,6 +3,7 @@ import Foundation
 enum NetworkError: LocalizedError, Equatable {
     case invalidURL
     case invalidResponse
+    case rateLimited
     case httpStatus(Int)
     case decoding
     case transport(String)
@@ -13,6 +14,8 @@ enum NetworkError: LocalizedError, Equatable {
             return AppStrings.Network.invalidURL
         case .invalidResponse:
             return AppStrings.Network.invalidResponse
+        case .rateLimited:
+            return AppStrings.Network.rateLimited
         case let .httpStatus(status):
             return String(format: AppStrings.Network.httpStatusFormat, status)
         case .decoding:

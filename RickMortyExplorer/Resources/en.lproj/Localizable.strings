@@ -27,5 +27,6 @@
 
 "network.invalidURL" = "The request URL is invalid.";
 "network.invalidResponse" = "The server returned an invalid response.";
+"network.rateLimited" = "Too many requests. Please try again in a moment.";
 "network.decoding" = "The server response could not be read.";
 "network.httpStatusFormat" = "The server returned status code %d.";

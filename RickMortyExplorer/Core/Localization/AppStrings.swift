@@ -39,6 +39,7 @@ enum AppStrings {
     enum Network {
         static let invalidURL = String(localized: "network.invalidURL")
         static let invalidResponse = String(localized: "network.invalidResponse")
+        static let rateLimited = String(localized: "network.rateLimited")
         static let decoding = String(localized: "network.decoding")
         static let httpStatusFormat = String(localized: "network.httpStatusFormat")
     }

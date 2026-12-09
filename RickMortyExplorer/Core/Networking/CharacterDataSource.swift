@@ -30,6 +30,16 @@ final class URLSessionCharacterDataSource: CharacterDataSource {
                     return CharacterPage(items: [], hasNextPage: false)
                 }
 
+                if httpResponse.statusCode == HTTPStatusCode.tooManyRequests.rawValue {
+                    if attempt == 0, let retryAfter = retryAfterInterval(from: httpResponse), retryAfter <= 3 {
+                        attempt += 1
+                        try await Task.sleep(nanoseconds: UInt64(retryAfter * 1_000_000_000))
+                        continue
+                    }
+                    AppLogger.network.notice("Character request was rate limited")
+                    throw NetworkError.rateLimited
+                }
+
                 guard HTTPStatusCode.isSuccess(httpResponse.statusCode) else {
                     if attempt == 0, HTTPStatusCode.isServerError(httpResponse.statusCode) {
                         attempt += 1
@@ -67,6 +77,13 @@ final class URLSessionCharacterDataSource: CharacterDataSource {
 
     private func retryDelay() async throws {
         try await Task.sleep(nanoseconds: 150_000_000)
+    }
+
+    private func retryAfterInterval(from response: HTTPURLResponse) -> TimeInterval? {
+        guard let value = response.value(forHTTPHeaderField: "Retry-After") else {
+            return nil
+        }
+        return TimeInterval(value)
     }
 }
 
