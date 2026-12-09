@@ -24,6 +24,7 @@ As dependências são injetadas por inicialização. A tela não conhece a imple
 
 ## Decisões técnicas
 
+- Forçado loading de 1.5s ao final da paginação pra dar tempo de ver o efeito.
 - `URLSession` com `async/await`, timeout, validação de status HTTP e retry limitado para falhas recuperáveis.
 - A API retorna HTTP 404 quando uma busca não encontra personagens; isso é convertido em uma página vazia, não em erro de tela.
 - Cada carregamento possui um token de geração. Assim, respostas antigas ou canceladas não sobrescrevem uma busca mais recente.
