@@ -1,5 +1,38 @@
 import SwiftUI
 
+struct SearchBarView: View {
+    @Binding var text: String
+    let placeholder: String
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+
+            TextField(placeholder, text: $text)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+
+            if !text.isEmpty {
+                Button {
+                    text = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(Color.secondary)
+                }
+                .accessibilityLabel(AppStrings.Characters.clearSearch)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
+        .background(DesignTokens.secondaryBackground)
+        .clipShape(RoundedRectangle(cornerRadius: 13))
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+    }
+}
+
 struct CharacterImageView: View {
     let url: URL?
     let width: CGFloat?

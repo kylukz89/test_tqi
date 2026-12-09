@@ -17,6 +17,7 @@ enum AppStrings {
         static let loadingMore = String(localized: "characters.loadingMore")
         static let loadingMoreAccessibility = String(localized: "characters.loadingMoreAccessibility")
         static let retryLoadingMore = String(localized: "characters.retryLoadingMore")
+        static let clearSearch = String(localized: "characters.clearSearch")
         static let favorite = String(localized: "characters.favorite")
         static let addFavorite = String(localized: "characters.addFavorite")
         static let removeFavorite = String(localized: "characters.removeFavorite")

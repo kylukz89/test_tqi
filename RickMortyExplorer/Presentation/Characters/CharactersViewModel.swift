@@ -123,6 +123,10 @@ final class CharactersViewModel: ObservableObject {
         }
 
         do {
+            if page >= 2 {
+                try await Task.sleep(nanoseconds: 1_500_000_000)
+            }
+
             let response = try await repository.fetchCharacters(page: page, name: query)
             guard token == generation, !Task.isCancelled else { return }
 

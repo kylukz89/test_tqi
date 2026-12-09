@@ -5,26 +5,32 @@ struct CharactersView: View {
     let onSelect: (Character) -> Void
 
     var body: some View {
-        Group {
-            switch viewModel.uiState {
-            case .idle, .loading:
-                LoadingView()
-            case .empty:
-                EmptyStateView(title: AppStrings.Characters.noResults, systemImage: "magnifyingglass")
-            case let .error(message, items):
-                if items.isEmpty {
-                    ErrorStateView(message: message, retry: viewModel.retry)
-                } else {
-                    characterList(items: items, showsPaginationError: true)
+        VStack(spacing: 0) {
+            SearchBarView(
+                text: Binding(
+                    get: { viewModel.query },
+                    set: viewModel.updateQuery
+                ),
+                placeholder: AppStrings.Characters.searchPrompt
+            )
+
+            Group {
+                switch viewModel.uiState {
+                case .idle, .loading:
+                    LoadingView()
+                case .empty:
+                    EmptyStateView(title: AppStrings.Characters.noResults, systemImage: "magnifyingglass")
+                case let .error(message, items):
+                    if items.isEmpty {
+                        ErrorStateView(message: message, retry: viewModel.retry)
+                    } else {
+                        characterList(items: items, showsPaginationError: true)
+                    }
+                case let .content(items, isLoadingNextPage):
+                    characterList(items: items, isLoadingNextPage: isLoadingNextPage)
                 }
-            case let .content(items, isLoadingNextPage):
-                characterList(items: items, isLoadingNextPage: isLoadingNextPage)
             }
         }
-        .searchable(text: Binding(
-            get: { viewModel.query },
-            set: viewModel.updateQuery
-        ), prompt: AppStrings.Characters.searchPrompt)
         .refreshable { await viewModel.refresh() }
         .task { viewModel.loadIfNeeded() }
         .onAppear { viewModel.refreshFavorites() }

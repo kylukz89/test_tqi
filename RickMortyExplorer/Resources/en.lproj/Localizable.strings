@@ -11,6 +11,7 @@
 "characters.loadingMore" = "Loading more…";
 "characters.loadingMoreAccessibility" = "Loading more characters";
 "characters.retryLoadingMore" = "Retry loading more";
+"characters.clearSearch" = "Clear search";
 "characters.favorite" = "Favorite";
 "characters.addFavorite" = "Add to favorites";
 "characters.removeFavorite" = "Remove from favorites";
